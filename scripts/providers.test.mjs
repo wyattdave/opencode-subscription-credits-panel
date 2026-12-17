@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
-import { usedText } from '../src/usage-text.mjs'
+import { usedText } from '../gui/usage-text.js'
 
 const directory = mkdtempSync(join(tmpdir(), 'credits-providers-'))
 const previousDb = process.env.OPENCODE_DB

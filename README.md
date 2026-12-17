@@ -20,7 +20,7 @@ npx opencode-subscription-credits-panel
 That's it. The installer registers the plugin in your global OpenCode config
 (`~/.config/opencode/opencode.json(c)`, `OPENCODE_CONFIG`, or `--config <path>`),
 backing up the previous file first. OpenCode then installs the package from npm
-by itself — the GUI bundle ships prebuilt, so no local build step is needed.
+by itself — no local build step is needed.
 Older manual installs (a local path entry such as `~/.opencode-plugins/opencode-credits`)
 are migrated to the package name automatically, and duplicate entries are
 cleaned up.
@@ -52,7 +52,6 @@ Add the package name to your OpenCode plugin config:
 git clone https://github.com/wyattdave/opencode-subscription-credits-panel
 cd opencode-subscription-credits-panel
 npm install
-npm run build
 ```
 
 Then point your config at the checkout path:
@@ -64,7 +63,8 @@ Then point your config at the checkout path:
 ```
 
 OpenCode picks the plugin up on config reload; open the session side panel and
-click **+** to see **Account usage** (restart the desktop app if it is missing).
+click **+** to see **Account usage** (enable the plugin when OpenCode Desktop
+prompts on first run, or restart the desktop app if it is missing).
 
 ## Use
 
@@ -141,29 +141,27 @@ so this panel deliberately does not invent a percentage or claim unlimited usage
 
 ## Architecture
 
+Requires OpenCode Desktop 2.6.0+.
+
 - `index.mjs` — server plugin entry, registers RPC handlers.
 - `rpc.mjs` — shared RPC contract (`snapshot`, `refresh`, sign-in status).
 - `providers.mjs` — credential discovery, token refresh, usage fetching/parsing.
 - `codex-login.mjs` — server-side browser OAuth, PKCE callback, and credential saving.
-- `src/gui.tsx` — panel definition, **+** menu item, command, and UI components.
-- `src/panel.css` — panel styling.
-- `dist/gui-experimental.cjs` — built GUI bundle loaded by the desktop renderer.
+- `gui/plugin.toml` — OpenCode Desktop GUI plugin manifest (contract `1.20`, `server-write` capability).
+- `gui/init.js` — window half registering the side panel, command, and native `@opencode/ui` views.
+- `gui/locales/en.json` — UI strings.
+- `gui/format.js`, `gui/usage-text.js`, `gui/visibility.js` — pure formatting and visibility helpers.
 
 ```powershell
-npm run typecheck        # type-check the GUI sources
-npm test                 # sign-in, installer, and provider/usage tests
-npm run build            # emit dist/gui-experimental.cjs
+npm run typecheck        # type-check the GUI sources against @opencode/plugin
+npm test                 # sign-in, installer, GUI, and provider/usage tests
 node scripts/probe.mjs   # print raw provider results without the UI
 ```
 
-The GUI bundle must not import Node built-ins at top level; the host externalizes
-`solid-js`, `@opencode/plugin/gui`, `@opencode/plugin/rpc`, and `effect`.
-
 ## Publishing
 
-`npm publish` runs `prepublishOnly` first: typecheck, tests, and the GUI bundle
-build. The `files` allowlist ships only the runtime modules plus `dist` and
-docs. Release flow:
+`npm publish` runs `prepublishOnly` first: typecheck and tests. The `files`
+allowlist ships the runtime server modules plus `gui` and docs. Release flow:
 
 ```powershell
 npm version patch   # or minor / major

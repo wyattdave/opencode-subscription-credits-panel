@@ -6,9 +6,10 @@
  *   npx opencode-subscription-credits-panel          Register the plugin in your OpenCode config
  *   npx opencode-subscription-credits-panel remove   Remove it again (npx pkg remove)
  *
- * The plugin package ships its GUI bundle prebuilt, so OpenCode installs it
- * straight from the registry without any local build step. This script only
- * needs to manage the `plugins` entry in the global opencode.json(c).
+ * The plugin package ships its native GUI source directly (`gui/plugin.toml`),
+ * so OpenCode installs it straight from the registry without any local build
+ * step. This script only needs to manage the `plugins` entry in the global
+ * opencode.json(c).
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -444,8 +445,8 @@ export function main(argv, { environment = process.env, home = homedir(), write 
 
   write(`${exists ? 'Updated' : 'Created'} ${displayPath(configPath, home)}.`)
   write('')
-  write('OpenCode installs the plugin package from npm automatically (its GUI')
-  write('bundle ships prebuilt, so no local build step is needed). To finish:')
+  write('OpenCode installs the plugin package from npm automatically (no local')
+  write('build step is needed). To finish:')
   write('  1. Restart the OpenCode service:  opencode service restart')
   write('  2. Open the session side panel, click + and pick "Account usage"')
   return 0

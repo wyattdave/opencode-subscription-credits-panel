@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { setProviderVisible, visibleProviders } from '../src/visibility.mjs'
+import { setProviderVisible, visibleProviders } from '../gui/visibility.js'
 
 const providers = ['codex', 'copilot', 'claude', 'go', 'cursor'].map(id => ({ id }))
 

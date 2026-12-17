@@ -1,0 +1,7 @@
+{
+  "menu.title": "Account usage",
+  "menu.description": "Codex · Copilot · Claude · Go · Cursor",
+  "command.open": "Open account usage",
+  "panel.title": "Usage & credits",
+  "panel.refresh": "Refresh usage"
+}

@@ -1,0 +1,13 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "opencode-credits-panel"
+name = "Usage & credits"
+version = "0.4.0"
+contract = "1.20"
+description = "Account usage panel for ChatGPT/Codex, GitHub Copilot, Claude Code, OpenCode Go, and Cursor."
+capabilities = ["server-write"]
+license = "MIT"
+homepage = "https://github.com/wyattdave/opencode-subscription-credits-panel#readme"
+
+[[stores]]
+name = "visibility"
+scope = "global"
