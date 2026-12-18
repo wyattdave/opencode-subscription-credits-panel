@@ -149,6 +149,11 @@ test('gui/init.js registers command, panel, RPC calls, store, and cleanup on Ope
       Promise.resolve().then(() => fn()).catch(() => {})
       return handle
     },
+    defer(fn) {
+      const handle = { id: Math.random(), cancel() { cancelled.push(handle) } }
+      Promise.resolve().then(() => fn()).catch(() => {})
+      return handle
+    },
     wait() {
       return new Promise(() => {})
     },

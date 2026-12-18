@@ -1,6 +1,6 @@
 {
   "name": "opencode-subscription-credits-panel",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OpenCode Desktop usage panel for ChatGPT/Codex, GitHub Copilot, Claude Code, OpenCode Go and Cursor, with provider visibility settings.",
   "license": "MIT",
   "author": "David Wyatt <davedidisco@gmail.com>",

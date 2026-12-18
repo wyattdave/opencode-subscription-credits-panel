@@ -432,19 +432,22 @@ module.exports = plugin.defineWindow((ctx) => {
     if (directory) activeDirectory = directory
     if (started || disposed) return
     started = true
-    task.spawn(async () => {
-      await load(false, activeDirectory)
-      await checkCodexLogin(activeDirectory)
-    })
-    refreshLoopHandle = task.spawn(async () => {
-      while (!disposed) {
-        await task.wait(90)
-        if (disposed) break
-        const routed = Sessions.Routed()
-        if (routed && Layout.PanelState('credits', routed.id) === 'visible') {
-          await load(true, routed.directory || activeDirectory)
+    task.defer(() => {
+      if (disposed) return
+      task.spawn(async () => {
+        await load(false, activeDirectory)
+        await checkCodexLogin(activeDirectory)
+      })
+      refreshLoopHandle = task.spawn(async () => {
+        while (!disposed) {
+          await task.wait(90)
+          if (disposed) break
+          const routed = Sessions.Routed()
+          if (routed && Layout.PanelState('credits', routed.id) === 'visible') {
+            await load(true, routed.directory || activeDirectory)
+          }
         }
-      }
+      })
     })
   }
 
